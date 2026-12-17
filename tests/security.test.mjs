@@ -53,11 +53,11 @@ test("vendored libraries are bumped, classic-script compatible, and expose their
     assert.doesNotThrow(() => new Script(src), `${name} must parse as a classic script`);
   }
 
-  assert.match(marked, /marked@18\.2\.1/);
-  assert.match(mermaid, /mermaid@12\.3\.0/);
+  assert.match(marked, /Vendored from npm: marked@18\.4\.1 /);
+  assert.match(mermaid, /Vendored from npm: mermaid@12\.4\.1 /);
   assert.match(mermaid, /globalThis\["mermaid"\]\s*=/);
-  assert.match(mermaid, /"12\.3\.0"/);
-  assert.match(dompurify, /dompurify@3\.4\.18/);
+  assert.match(mermaid, /"12\.4\.1"/);
+  assert.match(dompurify, /Vendored from npm: dompurify@3\.5\.1 /);
   assert.match(leaflet, /Leaflet 1\.9\.4/);
 });
 
