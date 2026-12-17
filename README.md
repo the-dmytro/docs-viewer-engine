@@ -25,9 +25,9 @@ All runtime dependencies are vendored under `vendor/` (no package.json, no CDN a
 
 | File | Package | Version | Notes |
 | --- | --- | --- | --- |
-| `vendor/marked.min.js` | [marked](https://github.com/markedjs/marked) | 18.2.1 | UMD build minified with esbuild; sets `window.marked`; lazy-loaded by the engine on first markdown render |
-| `vendor/dompurify.min.js` | [DOMPurify](https://github.com/cure53/DOMPurify) | 3.4.18 | UMD; sets `window.DOMPurify`; sanitizes marked output; lazy-loaded by the engine |
-| `vendor/mermaid.min.js` | [mermaid](https://github.com/mermaid-js/mermaid) | 12.3.0 | classic script, sets `globalThis.mermaid`; lazy-loaded by the mermaid feature |
+| `vendor/marked.min.js` | [marked](https://github.com/markedjs/marked) | 18.4.1 | UMD build minified with esbuild; sets `window.marked`; lazy-loaded by the engine on first markdown render |
+| `vendor/dompurify.min.js` | [DOMPurify](https://github.com/cure53/DOMPurify) | 3.5.1 | UMD; sets `window.DOMPurify`; sanitizes marked output; lazy-loaded by the engine |
+| `vendor/mermaid.min.js` | [mermaid](https://github.com/mermaid-js/mermaid) | 12.4.1 | classic script, sets `globalThis.mermaid`; lazy-loaded by the mermaid feature |
 | `vendor/leaflet.js` / `vendor/leaflet.css` | [Leaflet](https://github.com/Leaflet/Leaflet) | 1.9.4 | latest stable release; lazy-loaded by the map feature |
 
 The engine lazy-loads `marked` and `DOMPurify` itself, so adding them to `index.html` is optional (an existing `<script>` tag is detected and reused). Bump by replacing the file in `vendor/` and updating the version in its header comment.
