@@ -5,7 +5,7 @@
   "description": "DocsEngine docs viewer. This manifest exists only so Dependabot can track the versions of the libraries vendored in vendor/ (see .github/dependabot.yml); the runtime loads vendor/ files directly, not node_modules.",
   "license": "UNLICENSED",
   "devDependencies": {
-    "dompurify": "3.5.1",
+    "dompurify": "3.5.2",
     "leaflet": "1.9.4",
     "marked": "18.4.1",
     "mermaid": "12.4.1"
