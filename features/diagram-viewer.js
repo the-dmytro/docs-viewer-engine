@@ -34,7 +34,11 @@
 
   function prepareSvgForViewer(svg) {
     var base = getViewBoxSize(svg);
-    svg.removeAttribute("style");
+    // Keep custom properties: mermaid 13 stores its theme colours as "--*" in the style attribute.
+    for (var i = svg.style.length - 1; i >= 0; i--) {
+      var prop = svg.style[i];
+      if (prop.indexOf("--") !== 0) svg.style.removeProperty(prop);
+    }
     svg.style.display = "block";
     svg.style.width = "100%";
     svg.style.height = "100%";
