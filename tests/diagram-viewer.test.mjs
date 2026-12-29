@@ -12,6 +12,11 @@ test("exports diagram enhancement through the lazy feature registry", () => {
   assert.equal(typeof sandbox.window.DocsEngineFeatures["diagram-viewer"].enhanceAll, "function");
 });
 
+test("closed lightbox stays hidden even when a theme sets display on it", () => {
+  const css = readFileSync(new URL("../engine.css", import.meta.url), "utf8");
+  assert.match(css, /\.diagram-lightbox\[hidden\]\s*\{\s*display:\s*none;/);
+});
+
 test("full-screen viewer keeps the theme custom properties mermaid 13 stores on the svg", () => {
   assert.doesNotMatch(source, /svg\.removeAttribute\("style"\)/);
   assert.match(source, /prop\.indexOf\("--"\) !== 0/);
