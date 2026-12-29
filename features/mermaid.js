@@ -53,8 +53,25 @@
     return div.innerHTML;
   }
 
+  /**
+   * mermaid 13 renders ".mermaid" blocks as soon as its script runs, before we can pass our
+   * theme and securityLevel. Mark waiting blocks as processed so it skips them.
+   */
+  function holdPendingBlocks() {
+    if (window.mermaid) return [];
+    var held = Array.from(document.querySelectorAll(".mermaid:not([data-processed])"));
+    held.forEach(function (el) {
+      el.setAttribute("data-processed", "true");
+    });
+    return held;
+  }
+
   async function runMermaid() {
+    var held = holdPendingBlocks();
     await ensureMermaid();
+    held.forEach(function (el) {
+      el.removeAttribute("data-processed");
+    });
     if (typeof mermaid === "undefined") return;
 
     mermaid.initialize({

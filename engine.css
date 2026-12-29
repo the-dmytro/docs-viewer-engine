@@ -476,7 +476,8 @@ body.sidebar-collapsed .sidebar-open-btn {
 }
 
 /* Mermaid diagram styles */
-.article .mermaid {
+/* mermaid 13 also puts the class on the <svg> itself; frame only the container. */
+.article .mermaid:not(svg) {
   display: flex;
   justify-content: center;
   margin: 1.5rem 0;
