@@ -475,6 +475,11 @@ body.sidebar-collapsed .sidebar-open-btn {
   cursor: pointer;
 }
 
+/* Closed lightbox: must outrank a theme's `.diagram-lightbox { display: flex }`. */
+.diagram-lightbox[hidden] {
+  display: none;
+}
+
 /* Mermaid diagram styles */
 /* mermaid 13 also puts the class on the <svg> itself; frame only the container. */
 .article .mermaid:not(svg) {
